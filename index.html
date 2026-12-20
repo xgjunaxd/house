@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sable Gallery — An architectural exhibition house for monolithic stone, smoked timber, and sculpted light. Explore five connected chambers in Full HD.">
+  <title>Sable Gallery — Living Architecture, Stone &amp; Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip gallery tour</a>
+
+  <!-- Sticky Architectural Gallery Viewport -->
+  <section class="gallery-sequence" id="gallerySequence" aria-label="Five-chamber architectural walkthrough">
+    <div class="gallery-stage" id="galleryStage">
+      <!-- 1080p Frame Canvas + Poster -->
+      <div class="stage-media" id="stageMedia">
+        <img
+          src="assets/frames/frame_0001.webp"
+          alt="Sable Gallery Chamber 01: Smoked cedar monolith island and backlit honey alabaster shelving"
+          class="stage-poster"
+          id="stagePoster"
+          width="1920"
+          height="1080"
+          decoding="sync"
+        >
+        <canvas class="stage-canvas" id="stageCanvas" aria-hidden="true"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Interactive Floating Eye Hotspots Layer -->
+      <div class="hotspots-layer" id="hotspotsLayer" aria-label="Exhibit specimen markers"></div>
+
+      <!-- Inset 1px Architectural Perimeter Frame -->
+      <div class="perimeter-frame">
+        <!-- Top Architectural Navigation Bar -->
+        <header class="frame-header">
+          <a href="#top" class="brand-mark" id="brandHomeBtn" aria-label="Sable Gallery home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="1"/>
+              <path d="M9 21V9a3 3 0 0 1 6 0v12"/>
+            </svg>
+            <span class="brand-text">SABLE GALLERY</span>
+          </a>
+
+          <div class="header-center">
+            <button type="button" class="nav-center-btn" id="galleriesBtn" aria-expanded="false">
+              <span>Galleries</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="header-right" aria-label="Gallery menu">
+            <button type="button" class="nav-link-btn" data-panel="events">Events</button>
+            <button type="button" class="nav-link-btn" data-panel="locations">Locations</button>
+            <button type="button" class="nav-link-btn" data-panel="contact">Contact</button>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <button type="button" class="circle-emblem-btn" id="autoTourBtn" aria-pressed="false" aria-label="Toggle cinema auto-glide" title="Auto-glide walkthrough">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </button>
+          </nav>
+        </header>
+
+        <!-- Galleries Quick-Jump Dropdown -->
+        <div class="galleries-dropdown" id="galleriesDropdown" hidden>
+          <button type="button" class="chamber-opt" data-jump="0.09">
+            <span>01</span>
+            <div><strong>Smoked Cedar &amp; Alabaster Pavilion</strong><small>Oblique Angle · Fluted Oak &amp; Shelving</small></div>
+          </button>
+          <button type="button" class="chamber-opt" data-jump="0.34">
+            <span>02</span>
+            <div><strong>Double-Height Olive Atrium</strong><small>Partition Wipe · Bouclé Pit &amp; Courtyard</small></div>
+          </button>
+          <button type="button" class="chamber-opt" data-jump="0.54">
+            <span>03</span>
+            <div><strong>Amber Resin Acoustic Salon</strong><small>Portal Push · Coffered Cedar &amp; Basalt</small></div>
+          </button>
+          <button type="button" class="chamber-opt" data-jump="0.74">
+            <span>04</span>
+            <div><strong>Nocturne Timber Suite</strong><small>Corner Orbit · Floating Walnut &amp; Cove Light</small></div>
+          </button>
+          <button type="button" class="chamber-opt" data-jump="0.96">
+            <span>05</span>
+            <div><strong>Breccia &amp; Mirror-Water Pavilion</strong><small>Threshold Glide · Book-Matched Marble &amp; Bath</small></div>
+          </button>
+        </div>
+
+        <!-- Mobile Quick Nav Popover -->
+        <div class="mobile-menu-pop" id="mobileMenuPop" hidden>
+          <button type="button" class="nav-link-btn" data-panel="events">Events</button>
+          <button type="button" class="nav-link-btn" data-panel="locations">Locations</button>
+          <button type="button" class="nav-link-btn" data-panel="contact">Contact</button>
+          <button type="button" class="nav-link-btn" id="mobileFloorBtn">Floor 02 · Archive</button>
+        </div>
+
+        <!-- Active Chamber Readout (Clean Left-Lower Architectural Caption) -->
+        <div class="chamber-hud" aria-live="polite">
+          <div class="chamber-badge">
+            <span class="chamber-index" id="chamberIndex">01 / 05</span>
+            <span class="chamber-sep" aria-hidden="true">·</span>
+            <span class="chamber-name" id="chamberName">Smoked Cedar &amp; Alabaster Pavilion</span>
+          </div>
+          <p class="chamber-subtitle" id="chamberSubtitle">Scroll, swipe horizontally, or drag to glide across five connected rooms. Select any eye marker to inspect material provenance.</p>
+        </div>
+
+        <!-- Bottom HUD Strip Inside Frame (Matches ICS Gallery Floors + En/Meter) -->
+        <footer class="frame-footer">
+          <button type="button" class="floors-btn" id="floorsBtn" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/>
+              <path d="m3 12 9 4.5 9-4.5"/>
+              <path d="m3 16.5 9 4.5 9-4.5"/>
+            </svg>
+            <span id="floorsLabel">Floors · 01</span>
+          </button>
+
+          <div class="chamber-rail" role="tablist" aria-label="Exhibition chambers">
+            <button type="button" class="rail-step is-active" data-jump="0.09"><span>01</span><small>Pavilion</small></button>
+            <button type="button" class="rail-step" data-jump="0.34"><span>02</span><small>Atrium</small></button>
+            <button type="button" class="rail-step" data-jump="0.54"><span>03</span><small>Salon</small></button>
+            <button type="button" class="rail-step" data-jump="0.74"><span>04</span><small>Suite</small></button>
+            <button type="button" class="rail-step" data-jump="0.96"><span>05</span><small>Water</small></button>
+          </div>
+
+          <div class="footer-right-hud">
+            <button type="button" class="sound-btn" id="soundToggleBtn" aria-pressed="false" aria-label="Toggle ambient gallery sound" title="Ambient acoustics">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                <path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <span id="soundStateLabel">Muted</span>
+            </button>
+            <button type="button" class="film-btn" id="openFilmBtn" title="Watch 1080p uninterrupted film">1080p Film</button>
+            <span class="lang-tag">En</span>
+            <div class="meter-capsule" aria-label="Tour progress">
+              <span class="meter-fill" id="meterFill"></span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Floor 02: Material & Specimen Archive Overlay (Toggled by "Floors") -->
+      <div class="floor-archive-overlay" id="floorArchive" hidden>
+        <div class="floor-archive-inner">
+          <div class="floor-archive-head">
+            <div>
+              <p class="eyebrow">FLOOR 02 · ARCHITECTURAL INDEX</p>
+              <h2>Nine Monolithic Objects &amp; Material Studies</h2>
+            </div>
+            <button type="button" class="close-pill" id="closeFloorBtn">Return to Floor 01 Walkthrough</button>
+          </div>
+
+          <div class="floor-grid" id="floorArchiveGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post-Scroll Epilogue Catalogue (Cleanly Released Normal Flow) -->
+  <main class="catalogue-release" id="catalogue">
+    <div class="catalogue-container">
+      <div class="catalogue-top">
+        <div>
+          <p class="eyebrow">VILLA SABLE · ARCHITECTURAL RESIDENCE</p>
+          <h2>One continuous house of stone, timber, and held light.</h2>
+        </div>
+        <a href="#top" class="return-top-btn" id="returnStartBtn">Tour Residence from Chamber 01 ↑</a>
+      </div>
+
+      <div class="catalogue-cards" id="catalogueCards"></div>
+    </div>
+
+    <footer class="site-colophon">
+      <div class="catalogue-container colophon-row">
+        <span>SABLE GALLERY · ZURICH · KYOTO · MILAN</span>
+        <span>1080P SPATIAL WALKTHROUGH · OMNI 1.2 FLASH</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Specimen Inspection Drawer (Triggered by clicking Eye Hotspots 👁) -->
+  <div class="drawer-backdrop" id="specimenDrawer" hidden>
+    <aside class="specimen-panel" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+      <div class="specimen-head">
+        <span class="eyebrow" id="specCode">SPECIMEN · 01A</span>
+        <button type="button" class="close-icon-btn" id="closeSpecBtn" aria-label="Close specimen inspection">&times;</button>
+      </div>
+
+      <div class="specimen-preview">
+        <img id="specImg" src="assets/frames/frame_0001.webp" alt="">
+      </div>
+
+      <h2 id="specTitle">Backlit Honey Alabaster Shelving</h2>
+      <p class="spec-room" id="specRoom">Chamber 01 · Smoked Cedar &amp; Alabaster Pavilion</p>
+      <p class="spec-desc" id="specDesc"></p>
+
+      <dl class="spec-meta">
+        <div><dt>Material</dt><dd id="specMaterial"></dd></div>
+        <div><dt>Dimensions</dt><dd id="specDimensions"></dd></div>
+        <div><dt>Origin / Craft</dt><dd id="specOrigin"></dd></div>
+        <div><dt>Lighting Spec</dt><dd id="specLight"></dd></div>
+      </dl>
+
+      <div class="specimen-actions">
+        <button type="button" class="primary-action-btn" id="inquireSpecBtn">Commission / Request Dossier</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Info Modal (Events, Locations, Contact) -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="specimen-head">
+        <span class="eyebrow" id="infoModalEyebrow">SABLE GALLERY</span>
+        <button type="button" class="close-icon-btn" id="closeInfoBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <h2 id="infoModalTitle">Events</h2>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 1080p Uninterrupted Film Modal -->
+  <div class="modal-backdrop" id="filmModal" hidden>
+    <div class="modal-panel modal-panel--film" role="dialog" aria-modal="true" aria-labelledby="filmModalTitle">
+      <div class="specimen-head">
+        <span class="eyebrow">FULL HD 1080P · 15S UNBROKEN PAN</span>
+        <button type="button" class="close-icon-btn" id="closeFilmBtn" aria-label="Close film">&times;</button>
+      </div>
+      <h2 id="filmModalTitle">Sable Gallery — Complete Architectural Glide</h2>
+      <video id="galleryFilmVideo" controls playsinline preload="metadata" poster="assets/frames/frame_0001.webp">
+        <source src="assets/sable-gallery-1080p.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
